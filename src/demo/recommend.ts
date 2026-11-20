@@ -1,8 +1,8 @@
 /**
  * Deterministic start/sit logic for the Sunday War Room demo.
  *
- * This mirrors the spirit of the fantasy-football agent's lineup optimizer —
- * projected value adjusted for injury risk and matchup quality — but it is a
+ * This mirrors the spirit of the fantasy-football agent's lineup optimizer
+ * (projected value adjusted for injury risk and matchup quality), but it is a
  * fixed, self-contained illustration. It never calls a model or touches live
  * league data, and every player name is invented.
  */
@@ -23,6 +23,8 @@ export interface Recommendation {
   benched: PlayerInput;
   starterScore: number;
   benchedScore: number;
+  /** True when the adjusted scores are exactly even: no defensible winner. */
+  tied: boolean;
   reasons: string[];
 }
 
@@ -42,52 +44,68 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
 
   const reasons: string[] = [];
   const diff = Math.abs(aScore - bScore);
-  reasons.push(
-    `${starter.name} grades out at ${starter === a ? aScore : bScore} adjusted points ` +
-      `against ${benched.name}'s ${benched === a ? aScore : bScore}.`,
-  );
+  const tied = diff === 0;
 
-  const projEdge = starter.projectedPoints - benched.projectedPoints;
-  if (projEdge > 0) {
+  if (tied) {
     reasons.push(
-      `${starter.name} has a ${round(projEdge)}-point raw projection edge.`,
-    );
-  } else if (projEdge < 0) {
-    reasons.push(
-      `${starter.name} trails by ${round(-projEdge)} points on raw projection ` +
-        `but makes it up on context.`,
+      `${a.name} and ${b.name} both grade out at ${aScore} adjusted points.`,
     );
   } else {
-    reasons.push("Projections are tied; the call comes down to context.");
+    reasons.push(
+      `${starter.name} grades out at ${starter === a ? aScore : bScore} ` +
+        `adjusted points against ${benched.name}'s ${
+          benched === a ? aScore : bScore
+        }.`,
+    );
+
+    const projEdge = starter.projectedPoints - benched.projectedPoints;
+    if (projEdge > 0) {
+      reasons.push(
+        `${starter.name} has a ${round(projEdge)}-point raw projection edge.`,
+      );
+    } else if (projEdge < 0) {
+      reasons.push(
+        `${starter.name} trails by ${round(-projEdge)} points on raw ` +
+          `projection but makes it up on context.`,
+      );
+    } else {
+      reasons.push("Raw projections are tied, so context decides it.");
+    }
+
+    if (benched.injuryRisk > 0 && starter.injuryRisk === 0) {
+      reasons.push(
+        `${benched.name}'s injury status carries a ${Math.round(
+          benched.injuryRisk * INJURY_PENALTY * 100,
+        )}% haircut on projected points; ${starter.name} is fully healthy.`,
+      );
+    } else if (starter.injuryRisk > 0) {
+      reasons.push(
+        `Even after a ${Math.round(
+          starter.injuryRisk * INJURY_PENALTY * 100,
+        )}% injury discount, ${starter.name} still grades higher.`,
+      );
+    }
   }
 
-  if (benched.injuryRisk > 0 && starter.injuryRisk === 0) {
+  const gradeEdge = a.matchupGrade - b.matchupGrade;
+  if (gradeEdge !== 0) {
+    const better = gradeEdge > 0 ? a : b;
+    const worse = gradeEdge > 0 ? b : a;
     reasons.push(
-      `${benched.name}'s injury status carries a ${Math.round(
-        benched.injuryRisk * INJURY_PENALTY * 100,
-      )}% haircut on projected points; ${starter.name} is fully healthy.`,
-    );
-  } else if (starter.injuryRisk > 0) {
-    reasons.push(
-      `Even after a ${Math.round(
-        starter.injuryRisk * INJURY_PENALTY * 100,
-      )}% injury discount, ${starter.name} still comes out ahead.`,
-    );
-  }
-
-  if (starter.matchupGrade !== benched.matchupGrade) {
-    reasons.push(
-      `Matchup grades: ${starter.name} ${starter.matchupGrade}/10 vs ${benched.name} ` +
-        `${benched.matchupGrade}/10 — worth ${round(
-          MATCHUP_BONUS * (starter.matchupGrade - benched.matchupGrade),
+      `Matchup grades: ${better.name} ${better.matchupGrade}/10 vs ` +
+        `${worse.name} ${worse.matchupGrade}/10, worth ${round(
+          MATCHUP_BONUS * Math.abs(gradeEdge),
         )} points.`,
     );
   }
 
-  if (diff === 0) {
-    reasons.push("Scores are exactly even — a true coin flip.");
+  if (tied) {
+    reasons.push(
+      "Adjusted scores are exactly even. There is no defensible call; " +
+        "pick whoever you trust more.",
+    );
   } else if (diff < 1.5) {
-    reasons.push("The margin is thin — within a couple of plays either way.");
+    reasons.push("The margin is thin, within a couple of plays either way.");
   }
 
   return {
@@ -95,6 +113,7 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
     benched,
     starterScore: starter === a ? aScore : bScore,
     benchedScore: benched === a ? aScore : bScore,
+    tied,
     reasons,
   };
 }

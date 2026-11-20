@@ -34,6 +34,16 @@ describe("App", () => {
     expect(screen.getByText(/Start Marcus Vale/)).toBeInTheDocument();
   });
 
+  it("shows a neutral verdict on exact ties, never naming a starter", async () => {
+    render(<App />);
+    const proj = screen.getAllByLabelText(/projected points/i)[1];
+    await userEvent.clear(proj);
+    await userEvent.type(proj, "14.9");
+    expect(screen.getByText("Too close to call")).toBeInTheDocument();
+    expect(screen.queryByText(/Start (Jordan|Marcus)/)).not.toBeInTheDocument();
+    expect(screen.getByText(/no defensible call/i)).toBeInTheDocument();
+  });
+
   it("rejects projected points outside 0–40", async () => {
     render(<App />);
     const proj = screen.getAllByLabelText(/projected points/i)[0];

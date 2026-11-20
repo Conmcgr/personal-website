@@ -28,6 +28,7 @@ function PlayerCard({
   player: PlayerInput;
   onChange: (p: PlayerInput) => void;
 }) {
+  const [projRaw, setProjRaw] = useState<string | null>(null);
   const id = label.replace(/\s/g, "-").toLowerCase();
   return (
     <fieldset className="war-room__card">
@@ -43,10 +44,17 @@ function PlayerCard({
         min={0}
         max={40}
         step={0.5}
-        value={player.projectedPoints}
+        value={projRaw ?? String(player.projectedPoints)}
+        onBlur={() => setProjRaw(null)}
         onChange={(e) => {
-          const v = Number(e.target.value);
+          const raw = e.target.value;
+          if (raw === "") {
+            setProjRaw(raw);
+            return;
+          }
+          const v = Number(raw);
           if (Number.isFinite(v) && v >= 0 && v <= 40) {
+            setProjRaw(raw);
             onChange({ ...player, projectedPoints: v });
           }
         }}
@@ -88,22 +96,24 @@ export function WarRoom() {
     <div className="war-room">
       <h4 className="war-room__title">Make the call</h4>
       <p className="war-room__setup">
-        Week 11. One flex spot. Two players, invented for this page. Change an
-        input and watch the call — and its reasoning — change.
+        Week 11. One flex spot. Two players invented for this page. Change an
+        input and watch the call, and its reasoning, change.
       </p>
       <div className="war-room__grid">
         <PlayerCard label="Option A" player={a} onChange={setA} />
         <PlayerCard label="Option B" player={b} onChange={setB} />
       </div>
       <div className="war-room__verdict" aria-live="polite">
-        <p className="war-room__call">Start {result.starter.name}</p>
+        <p className="war-room__call">
+          {result.tied ? "Too close to call" : `Start ${result.starter.name}`}
+        </p>
         <ul>
           {result.reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
         <p className="war-room__disclaimer">
-          A simplified illustration — synthetic players, deterministic rules,
+          A simplified illustration: synthetic players, deterministic rules,
           no live league data or model calls. The real agent's logic is
           documented in the{" "}
           <a href="https://github.com/Conmcgr/espn-ff-assistant">repository</a>.

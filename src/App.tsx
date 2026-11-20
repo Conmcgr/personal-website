@@ -19,14 +19,10 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="top">
-      <h1>
-        Software that makes calls
-        <br />
-        it can defend.
-      </h1>
+      <h1>Software that makes calls it can defend.</h1>
       <p className="hero__lede">
         I study computer science at the University of Chicago and build tools
-        that turn messy data into decisions — a fantasy-football agent that
+        that turn messy data into decisions: a fantasy-football agent that
         argues for its picks, a weekly digest that reads the noise so I don't
         have to.
       </p>
@@ -48,13 +44,13 @@ function Projects() {
         </p>
         <p>
           A proactive assistant that watches my league and recommends lineup
-          and waiver moves — or explicitly recommends doing nothing. Every
+          and waiver moves, or explicitly recommends doing nothing. Every
           recommendation is stored with its evidence and graded later, so the
           system can be argued with.
         </p>
         <p>
-          It has ingested fourteen seasons of league history — more than 5,700
-          transactions — and measures each manager's waiver, trade, and lineup
+          It has ingested fourteen seasons of league history, more than 5,700
+          transactions, and measures each manager's waiver, trade, and lineup
           tendencies. In backtests, its lineup optimizer beat the lineups we
           actually started, and its FAAB bidding rule won most contested
           claims.

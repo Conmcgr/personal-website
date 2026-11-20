@@ -52,6 +52,17 @@ describe("recommend", () => {
   it("flags thin margins", () => {
     const r = recommend(hale, { ...vale, projectedPoints: 14.4 });
     expect(r.reasons.some((x) => x.includes("thin"))).toBe(true);
+    expect(r.tied).toBe(false);
+  });
+
+  it("reports exact ties as tied with no winner framing", () => {
+    const r = recommend(hale, { ...vale, projectedPoints: 14.9 });
+    expect(r.tied).toBe(true);
+    expect(
+      r.reasons.some((x) => x.includes("no defensible call")),
+    ).toBe(true);
+    expect(r.reasons.every((x) => !x.includes("trails"))).toBe(true);
+    expect(r.reasons.every((x) => !x.includes("thin"))).toBe(true);
   });
 
   it("is deterministic — same inputs, same output", () => {
