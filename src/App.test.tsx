@@ -3,23 +3,29 @@ import { render, screen } from "@testing-library/react";
 import App from "./App";
 
 describe("home page", () => {
-  it("renders intro, education, experience and contact", () => {
+  it("renders the greeting, portrait, intro and social links", () => {
     render(<App />);
     expect(
-      screen.getByText(/Hi, I'm Connor/),
+      screen.getByRole("heading", { name: "Hi, I'm Connor.", level: 1 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Education" }),
+      screen.getByRole("img", { name: "Connor McGraw" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Experience" }),
+      screen.getByText(/University of Chicago/),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "connor.q.mcgraw@gmail.com" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Palantir")).toBeInTheDocument();
-    expect(screen.getByText("AWS")).toBeInTheDocument();
-    expect(screen.getByText("Pear VC")).toBeInTheDocument();
+    for (const name of ["GitHub", "LinkedIn", "Email"]) {
+      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    }
+  });
+
+  it("has no resume-shaped sections", () => {
+    render(<App />);
+    for (const name of ["Education", "Experience", "Contact"]) {
+      expect(
+        screen.queryByRole("heading", { name }),
+      ).not.toBeInTheDocument();
+    }
   });
 
   it("keeps fantasy football and any stance slogan off the homepage", () => {
@@ -40,16 +46,11 @@ describe("home page", () => {
     expect(document.body.textContent).not.toMatch(/\u2014|\u2013/);
   });
 
-  it("links to the projects page from nav with Home marked current", () => {
+  it("links to the projects page from the header", () => {
     render(<App />);
-    expect(
-      screen.getByRole("heading", { name: "Connor McGraw", level: 1 }),
-    ).toBeInTheDocument();
     const projectsLink = screen.getByRole("link", { name: "Projects" });
     expect(projectsLink).toHaveAttribute("href", "/projects");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    const nameLink = screen.getByRole("link", { name: "Connor McGraw" });
+    expect(nameLink).toHaveAttribute("href", "/");
   });
 });

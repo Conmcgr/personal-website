@@ -17,10 +17,14 @@ describe("projects page", () => {
     ).toHaveLength(2);
   });
 
-  it("links back to the home page from nav", () => {
+  it("links back to the home page from the header", () => {
     render(<Projects />);
-    const link = screen.getByRole("link", { name: "Home" });
+    const link = screen.getByRole("link", { name: "Connor McGraw" });
     expect(link).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 
   it("demo starts Hale and flips to Vale when Hale is questionable", async () => {

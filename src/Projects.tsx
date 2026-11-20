@@ -1,5 +1,5 @@
 import { LINKS } from "./config";
-import { Rail } from "./Rail";
+import { Header } from "./Header";
 import { WarRoom } from "./demo/WarRoom";
 
 export default function Projects() {
@@ -8,7 +8,7 @@ export default function Projects() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <Rail current="projects" />
+      <Header current="projects" />
       <main className="content" id="content">
         <section className="intro">
           <p>
