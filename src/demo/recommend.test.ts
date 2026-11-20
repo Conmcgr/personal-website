@@ -65,6 +65,17 @@ describe("recommend", () => {
     expect(r.reasons.every((x) => !x.includes("thin"))).toBe(true);
   });
 
+  it("treats floating-point near-ties on a rounding boundary as tied", () => {
+    // 15.95 + 0.4 stores as 16.349999999999998 in IEEE-754; without an
+    // epsilon it rounds to 16.3 while 16.35 + 0 rounds to 16.4.
+    const r = recommend(
+      { ...hale, projectedPoints: 15.95, matchupGrade: 6 },
+      { ...vale, projectedPoints: 16.35, matchupGrade: 5 },
+    );
+    expect(r.starterScore).toBe(16.4);
+    expect(r.tied).toBe(true);
+  });
+
   it("is deterministic — same inputs, same output", () => {
     expect(recommend(hale, vale)).toEqual(recommend(hale, vale));
   });
