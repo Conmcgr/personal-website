@@ -40,9 +40,16 @@ describe("home page", () => {
     expect(document.body.textContent).not.toMatch(/\u2014|\u2013/);
   });
 
-  it("links to the projects page from nav", () => {
+  it("links to the projects page from nav with Home marked current", () => {
     render(<App />);
-    const link = screen.getByRole("link", { name: "Projects" });
-    expect(link).toHaveAttribute("href", "/projects");
+    expect(
+      screen.getByRole("heading", { name: "Connor McGraw", level: 1 }),
+    ).toBeInTheDocument();
+    const projectsLink = screen.getByRole("link", { name: "Projects" });
+    expect(projectsLink).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
