@@ -1,5 +1,5 @@
 import { LINKS } from "./config";
-import { Rail } from "./Rail";
+import { Header } from "./Header";
 import { WarRoom } from "./demo/WarRoom";
 
 export default function Projects() {
@@ -8,29 +8,26 @@ export default function Projects() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <Rail current="projects" />
+      <Header current="projects" />
       <main className="content" id="content">
         <section className="intro">
-          <p>
-            Two things I've built and maintain. Both live on GitHub.
-          </p>
+          <h1>Projects</h1>
         </section>
 
         <section aria-labelledby="ffa-heading">
           <h2 id="ffa-heading">Fantasy Football Agent</h2>
           <p className="meta">Python · PostgreSQL and Supabase · ESPN data</p>
           <p>
-            A proactive assistant that watches my fantasy league and recommends
-            lineup and waiver moves, or explicitly recommends doing nothing.
-            Every recommendation is stored with its evidence and graded later,
-            so the system can be argued with.
+            A tool for my ESPN fantasy league that suggests lineup and waiver
+            moves, and tells me to do nothing when there is no real upgrade. It
+            logs the data behind each recommendation and grades the outcome once
+            the week is over.
           </p>
           <p>
-            It has ingested fourteen seasons of league history and more than
-            5,700 transactions, and it measures each manager's waiver, trade,
-            and lineup tendencies. In backtests its lineup optimizer beat the
-            lineups we actually started, and its FAAB bidding rule won most
-            contested claims.
+            I loaded 14 seasons of our league's history and over 5,700 transactions
+            into Postgres to track how different managers bid on waivers, trade,
+            and set lineups. In backtests, the lineup optimizer outscored what we
+            actually started, and the FAAB bidding rule won most contested claims.
           </p>
           <p className="repo-link">
             <a href={LINKS.espnAssistant}>Repository</a>
@@ -44,14 +41,40 @@ export default function Projects() {
             Next.js · TypeScript · Claude · Supabase · Vercel
           </p>
           <p>
-            A weekly AI and tech digest I built for myself. It pulls Hacker
-            News, arXiv, and newsletter feeds, scores each item for relevance,
-            and writes a short analysis of the ones worth reading. The pipeline
-            runs unattended on GitHub Actions and is ready to read in a web
-            app.
+            A weekly tech and AI digest I built to cut down on feed scrolling.
+            Every Sunday, a GitHub Actions job pulls posts from Hacker News,
+            arXiv, and a few newsletters, filters for what I actually care about,
+            and writes up short takeaways in a Next.js app where I can follow up
+            with questions.
           </p>
           <p className="repo-link">
             <a href={LINKS.newsApp}>Repository</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="transformer-heading">
+          <h2 id="transformer-heading">Transformer from Scratch</h2>
+          <p className="meta">Python · PyTorch</p>
+          <p>
+            A Vision Transformer implemented in PyTorch with custom forward and
+            backward passes for multi-head self-attention written by hand instead
+            of using autograd.
+          </p>
+          <p className="repo-link">
+            <a href={LINKS.transformer}>Repository</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="lzw-heading">
+          <h2 id="lzw-heading">LZW Compressor</h2>
+          <p className="meta">C</p>
+          <p>
+            A command-line LZW encoder and decoder written in C. Supports
+            configurable bit widths, bit-packing, and dictionary pruning when the
+            table fills up.
+          </p>
+          <p className="repo-link">
+            <a href={LINKS.lzwCompressor}>Repository</a>
           </p>
         </section>
       </main>

@@ -3,28 +3,41 @@ import { render, screen } from "@testing-library/react";
 import App from "./App";
 
 describe("home page", () => {
-  it("renders intro, education, experience and contact", () => {
+  it("renders the greeting, portrait, intro and social links", () => {
     render(<App />);
     expect(
-      screen.getByText(/Hi, I'm Connor/),
+      screen.getByRole("heading", { name: "Hi, I'm Connor.", level: 1 }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Education" }),
+      screen.getByRole("img", { name: "Connor McGraw" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Experience" }),
+      screen.getByText(/University of Chicago/),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "connor.q.mcgraw@gmail.com" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Palantir")).toBeInTheDocument();
-    expect(screen.getByText("AWS")).toBeInTheDocument();
-    expect(screen.getByText("Pear VC")).toBeInTheDocument();
+    for (const name of ["GitHub", "LinkedIn", "Email"]) {
+      expect(screen.getByRole("link", { name })).toBeInTheDocument();
+    }
   });
 
-  it("keeps fantasy football and any stance slogan off the homepage", () => {
+  it("has no resume-shaped sections", () => {
     render(<App />);
-    expect(document.body.textContent).not.toMatch(/fantasy|football/i);
+    for (const name of ["Education", "Experience", "Contact"]) {
+      expect(
+        screen.queryByRole("heading", { name }),
+      ).not.toBeInTheDocument();
+    }
+  });
+
+  it("uses a normal intro and keeps the lineup demo off the homepage", () => {
+    render(<App />);
+    expect(
+      screen.getByText(/I like playing sports, fantasy football, and trying new restaurants\./),
+    ).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/right now I'm into/i);
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Start Jordan Hale/),
+    ).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
       /software that makes calls/i,
     );
@@ -35,21 +48,24 @@ describe("home page", () => {
     expect(document.body.textContent).not.toMatch(/people tracker/i);
   });
 
+  it("has no resume links", () => {
+    render(<App />);
+    expect(
+      screen.queryByRole("link", { name: /resume/i }),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
+  });
+
   it("uses no em dashes in visible copy", () => {
     render(<App />);
     expect(document.body.textContent).not.toMatch(/\u2014|\u2013/);
   });
 
-  it("links to the projects page from nav with Home marked current", () => {
+  it("links to the projects page from the header", () => {
     render(<App />);
-    expect(
-      screen.getByRole("heading", { name: "Connor McGraw", level: 1 }),
-    ).toBeInTheDocument();
     const projectsLink = screen.getByRole("link", { name: "Projects" });
     expect(projectsLink).toHaveAttribute("href", "/projects");
-    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    const nameLink = screen.getByRole("link", { name: "Connor McGraw" });
+    expect(nameLink).toHaveAttribute("href", "/");
   });
 });
