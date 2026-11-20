@@ -44,6 +44,19 @@ describe("projects page", () => {
     );
   });
 
+  it("renders the Gemini-written descriptions", () => {
+    render(<Projects />);
+    for (const copy of [
+      /A tool for my ESPN fantasy league that suggests lineup and waiver moves/,
+      /I loaded 14 seasons of our league's history and over 5,700 transactions/,
+      /Every Sunday, a GitHub Actions job pulls posts from Hacker News/,
+      /A Vision Transformer implemented in PyTorch with custom forward and backward passes/,
+      /A command-line LZW encoder and decoder written in C\./,
+    ]) {
+      expect(screen.getByText(copy)).toBeInTheDocument();
+    }
+  });
+
   it("demo starts Hale and flips to Vale when Hale is questionable", async () => {
     render(<Projects />);
     expect(screen.getByText(/Start Jordan Hale/)).toBeInTheDocument();
