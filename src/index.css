@@ -1,0 +1,337 @@
+:root {
+  --ink: #18181b;
+  --slate: #626977;
+  --link: #294ee0;
+  --hairline: #e7e8ec;
+  --sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.625;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Frame: 960px, 220px rail + content, stacks under 760px */
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4rem 24px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.rail__photo {
+  width: 84px;
+  height: 86px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.rail__name {
+  font-size: 2.25rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+
+.rail nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 2rem;
+}
+.rail nav a {
+  color: var(--slate);
+}
+.rail nav a:hover {
+  color: var(--ink);
+}
+.rail nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rail__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.content {
+  max-width: 600px;
+}
+
+.content section {
+  margin-bottom: 3rem;
+}
+.content section:last-child {
+  margin-bottom: 0;
+}
+
+.intro p {
+  font-size: 1.0625rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.25rem;
+}
+.intro h2,
+section:first-child h2 {
+  border-top: none;
+  padding-top: 0.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.125rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.row:first-of-type {
+  padding-top: 0;
+}
+.row:last-child {
+  border-bottom: none;
+}
+.row__where {
+  font-weight: 600;
+}
+.row__what {
+  color: var(--slate);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.meta {
+  color: var(--slate);
+  font-size: 0.8125rem;
+  margin: -0.75rem 0 1rem;
+}
+
+.repo-link {
+  margin: 1rem 0 0;
+}
+
+/* War room demo (Projects page only) */
+
+.war-room {
+  margin-top: 2rem;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 1.75rem;
+}
+
+.war-room__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.war-room__setup {
+  font-size: 0.9375rem;
+  color: var(--slate);
+  margin: 0 0 1.5rem;
+}
+
+.war-room__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.war-room__card {
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 0;
+}
+
+.war-room__card legend {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+  padding: 0 0.5rem;
+}
+
+.war-room__player {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+.war-room__team {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--slate);
+}
+
+.war-room__card label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin: 0.625rem 0 0.25rem;
+}
+
+.war-room__card input[type="number"] {
+  width: 100%;
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.war-room__card input[type="range"] {
+  width: 100%;
+  accent-color: var(--link);
+}
+
+.war-room__range-value {
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+.war-room__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+.war-room__check input {
+  accent-color: var(--link);
+  width: 1rem;
+  height: 1rem;
+}
+
+.war-room__verdict {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.25rem;
+}
+
+.war-room__call {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin: 0 0 0.75rem;
+}
+
+.war-room__verdict ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+.war-room__verdict li {
+  font-size: 0.9375rem;
+  margin-bottom: 0.375rem;
+}
+
+.war-room__disclaimer {
+  font-size: 0.8125rem;
+  color: var(--slate);
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+    padding: 3rem 24px;
+    gap: 2rem;
+  }
+  .rail__name {
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
+  }
+  .rail nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.25rem;
+  }
+  .rail__contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.25rem;
+  }
+  .war-room__grid {
+    grid-template-columns: 1fr;
+  }
+}
