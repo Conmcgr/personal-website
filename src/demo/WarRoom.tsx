@@ -59,7 +59,7 @@ function PlayerCard({
           }
         }}
       />
-      <label htmlFor={`${id}-matchup`}>Matchup grade (1–10)</label>
+      <label htmlFor={`${id}-matchup`}>Matchup grade (1 to 10)</label>
       <input
         id={`${id}-matchup`}
         type="range"

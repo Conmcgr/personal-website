@@ -76,7 +76,7 @@ describe("recommend", () => {
     expect(r.tied).toBe(true);
   });
 
-  it("is deterministic — same inputs, same output", () => {
+  it("is deterministic, same inputs, same output", () => {
     expect(recommend(hale, vale)).toEqual(recommend(hale, vale));
   });
 });

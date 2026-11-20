@@ -14,7 +14,7 @@ export interface PlayerInput {
   projectedPoints: number;
   /** 0 = fully healthy, 1 = out. Questionable ≈ 0.5. */
   injuryRisk: number;
-  /** 1–10, higher is a better matchup. */
+  /** 1 to 10, higher is a better matchup. */
   matchupGrade: number;
 }
 
