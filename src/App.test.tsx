@@ -28,9 +28,16 @@ describe("home page", () => {
     }
   });
 
-  it("keeps fantasy football and any stance slogan off the homepage", () => {
+  it("uses a normal intro and keeps the lineup demo off the homepage", () => {
     render(<App />);
-    expect(document.body.textContent).not.toMatch(/fantasy|football/i);
+    expect(
+      screen.getByText(/I like playing sports, fantasy football, and trying new restaurants\./),
+    ).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/right now I'm into/i);
+    expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Start Jordan Hale/),
+    ).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(
       /software that makes calls/i,
     );
@@ -39,6 +46,14 @@ describe("home page", () => {
   it("never mentions People Tracker", () => {
     render(<App />);
     expect(document.body.textContent).not.toMatch(/people tracker/i);
+  });
+
+  it("has no resume links", () => {
+    render(<App />);
+    expect(
+      screen.queryByRole("link", { name: /resume/i }),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
   });
 
   it("uses no em dashes in visible copy", () => {

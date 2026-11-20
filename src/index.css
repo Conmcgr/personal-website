@@ -159,9 +159,11 @@ a:hover {
   margin-bottom: 0;
 }
 
-.intro p {
-  font-size: 1.0625rem;
-  margin: 0 0 1rem;
+.intro h1 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
 h2 {

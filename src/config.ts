@@ -4,9 +4,6 @@ export const LINKS = {
   github: "https://github.com/Conmcgr",
   espnAssistant: "https://github.com/Conmcgr/espn-ff-assistant",
   newsApp: "https://github.com/Conmcgr/news-app",
-  /**
-   * Set to "/resume.pdf" once the corrected resume file ships in public/.
-   * Left empty for now so no stale or inaccessible link is shown.
-   */
-  resume: "",
+  transformer: "https://github.com/Conmcgr/transformer",
+  lzwCompressor: "https://github.com/Conmcgr/lzw-compressor",
 } as const;

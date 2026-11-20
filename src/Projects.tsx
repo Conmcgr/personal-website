@@ -11,9 +11,7 @@ export default function Projects() {
       <Header current="projects" />
       <main className="content" id="content">
         <section className="intro">
-          <p>
-            Two things I've built and maintain. Both live on GitHub.
-          </p>
+          <h1>Projects</h1>
         </section>
 
         <section aria-labelledby="ffa-heading">
@@ -52,6 +50,30 @@ export default function Projects() {
           </p>
           <p className="repo-link">
             <a href={LINKS.newsApp}>Repository</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="transformer-heading">
+          <h2 id="transformer-heading">Transformer from Scratch</h2>
+          <p className="meta">Python · PyTorch</p>
+          <p>
+            A transformer built in PyTorch, with forward and backward passes
+            written by hand.
+          </p>
+          <p className="repo-link">
+            <a href={LINKS.transformer}>Repository</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="lzw-heading">
+          <h2 id="lzw-heading">LZW Compressor</h2>
+          <p className="meta">C</p>
+          <p>
+            An implementation of LZW compression in C, with dictionary pruning
+            and bit-packing.
+          </p>
+          <p className="repo-link">
+            <a href={LINKS.lzwCompressor}>Repository</a>
           </p>
         </section>
       </main>

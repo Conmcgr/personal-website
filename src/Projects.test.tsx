@@ -4,8 +4,11 @@ import userEvent from "@testing-library/user-event";
 import Projects from "./Projects";
 
 describe("projects page", () => {
-  it("lists both projects with repository links", () => {
+  it("lists four projects with their repository links and a plain title", () => {
     render(<Projects />);
+    expect(
+      screen.getByRole("heading", { name: "Projects", level: 1 }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Fantasy Football Agent" }),
     ).toBeInTheDocument();
@@ -13,8 +16,22 @@ describe("projects page", () => {
       screen.getByRole("heading", { name: "Tech Intelligence" }),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByRole("link", { name: "Repository" }),
-    ).toHaveLength(2);
+      screen.getByRole("heading", { name: "Transformer from Scratch" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "LZW Compressor" }),
+    ).toBeInTheDocument();
+    const repositoryLinks = screen.getAllByRole("link", { name: "Repository" });
+    expect(repositoryLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "https://github.com/Conmcgr/espn-ff-assistant",
+      "https://github.com/Conmcgr/news-app",
+      "https://github.com/Conmcgr/transformer",
+      "https://github.com/Conmcgr/lzw-compressor",
+    ]);
+    expect(document.body.textContent).not.toMatch(
+      /Two things I've built|Both live on GitHub|people tracker/i,
+    );
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
   });
 
   it("links back to the home page from the header", () => {

@@ -21,8 +21,8 @@ export default function App() {
           I study computer science at the University of Chicago.
         </p>
         <p className="hero__sub">
-          I grew up in the Bay Area. Right now I'm into basketball, lifting,
-          and finding a good place to eat.
+          I grew up in the Bay Area. I like playing sports, fantasy football,
+          and trying new restaurants.
         </p>
       </main>
     </div>
