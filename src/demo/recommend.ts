@@ -120,7 +120,8 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
 
 function round(n: number): number {
   // Inputs only ever differ in exact tenths, but floating-point error can
-  // leave a true value like 16.35 stored as 16.349999999999998. A tiny
-  // epsilon keeps mathematically equal scores rounding to the same tenth.
-  return Math.round((n + 1e-9) * 10) / 10;
+  // leave a true value like 16.35 stored as 16.349999999999998. A small
+  // epsilon scaled by magnitude keeps mathematically equal scores rounding
+  // to the same tenth.
+  return Math.round((n + Math.abs(n) * 1e-12) * 10) / 10;
 }
