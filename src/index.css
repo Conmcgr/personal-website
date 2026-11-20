@@ -81,7 +81,8 @@ body {
 
 .site-header nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
 }
 
 .site-header nav a {
@@ -204,7 +205,21 @@ a:hover {
   gap: 1.5rem;
 }
 
+.war-room__title {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
 @media (max-width: 560px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
   .war-room__grid {
     grid-template-columns: 1fr;
   }

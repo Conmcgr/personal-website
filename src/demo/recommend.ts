@@ -49,11 +49,16 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
 
   const projEdge = starter.projectedPoints - benched.projectedPoints;
   if (projEdge > 0) {
-    reasons.push(`A ${round(projEdge)}-point projection edge is the main reason.`);
+    reasons.push(
+      `${starter.name} has a ${round(projEdge)}-point raw projection edge.`,
+    );
   } else if (projEdge < 0) {
     reasons.push(
-      `It is ${round(-projEdge)} points behind on raw projection, but the context makes it up.`,
+      `${starter.name} trails by ${round(-projEdge)} points on raw projection ` +
+        `but makes it up on context.`,
     );
+  } else {
+    reasons.push("Projections are tied; the call comes down to context.");
   }
 
   if (benched.injuryRisk > 0 && starter.injuryRisk === 0) {
@@ -81,6 +86,10 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
 
   if (diff < 1.5) {
     reasons.push("The margin is thin — within a couple of plays either way.");
+  }
+
+  if (diff === 0) {
+    reasons.push("Scores are exactly even — a true coin flip.");
   }
 
   return {

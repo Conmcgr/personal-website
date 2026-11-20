@@ -44,9 +44,12 @@ function PlayerCard({
         max={40}
         step={0.5}
         value={player.projectedPoints}
-        onChange={(e) =>
-          onChange({ ...player, projectedPoints: Number(e.target.value) || 0 })
-        }
+        onChange={(e) => {
+          const v = Number(e.target.value);
+          if (Number.isFinite(v) && v >= 0 && v <= 40) {
+            onChange({ ...player, projectedPoints: v });
+          }
+        }}
       />
       <label htmlFor={`${id}-matchup`}>Matchup grade (1–10)</label>
       <input
@@ -83,6 +86,7 @@ export function WarRoom() {
 
   return (
     <div className="war-room">
+      <h4 className="war-room__title">Make the call</h4>
       <p className="war-room__setup">
         Week 11. One flex spot. Two players, invented for this page. Change an
         input and watch the call — and its reasoning — change.
@@ -99,9 +103,10 @@ export function WarRoom() {
           ))}
         </ul>
         <p className="war-room__disclaimer">
-          Illustrative demo — synthetic players, deterministic rules, no live
-          league data or model calls. The real agent runs the same shape of
-          reasoning on private league history.
+          A simplified illustration — synthetic players, deterministic rules,
+          no live league data or model calls. The real agent's logic is
+          documented in the{" "}
+          <a href="https://github.com/Conmcgr/espn-ff-assistant">repository</a>.
         </p>
       </div>
     </div>

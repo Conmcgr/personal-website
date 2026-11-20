@@ -74,7 +74,8 @@ function Projects() {
           A weekly AI-and-tech digest I built for myself. It pulls Hacker
           News, arXiv, and newsletter feeds, scores each item for relevance,
           and writes a short analysis of the ones worth reading. The whole
-          pipeline runs unattended on GitHub Actions and lands in my inbox.
+          pipeline runs unattended on GitHub Actions and is ready to read in a
+          web app.
         </p>
         <p className="project__links">
           <a href={LINKS.newsApp}>Repository</a>
