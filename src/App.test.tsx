@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import App from "./App";
+
+describe("App", () => {
+  it("renders hero, projects, about and contact", () => {
+    render(<App />);
+    expect(
+      screen.getByRole("heading", { name: /software that makes calls/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Fantasy Football Agent")).toBeInTheDocument();
+    expect(screen.getByText("Tech Intelligence")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "About" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "connor.q.mcgraw@gmail.com" }),
+    ).toBeInTheDocument();
+  });
+
+  it("never mentions People Tracker", () => {
+    render(<App />);
+    expect(document.body.textContent).not.toMatch(/people tracker/i);
+  });
+
+  it("demo starts Hale and flips to Vale when Hale is questionable", async () => {
+    render(<App />);
+    expect(screen.getByText(/Start Jordan Hale/)).toBeInTheDocument();
+    const boxes = screen.getAllByRole("checkbox", {
+      name: /listed as questionable/i,
+    });
+    await userEvent.click(boxes[0]);
+    expect(screen.getByText(/Start Marcus Vale/)).toBeInTheDocument();
+  });
+});
