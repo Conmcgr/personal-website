@@ -84,12 +84,10 @@ export function recommend(a: PlayerInput, b: PlayerInput): Recommendation {
     );
   }
 
-  if (diff < 1.5) {
-    reasons.push("The margin is thin — within a couple of plays either way.");
-  }
-
   if (diff === 0) {
     reasons.push("Scores are exactly even — a true coin flip.");
+  } else if (diff < 1.5) {
+    reasons.push("The margin is thin — within a couple of plays either way.");
   }
 
   return {
