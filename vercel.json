@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/projects", "destination": "/projects.html" }]
+  "rewrites": [
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/experience", "destination": "/experience.html" }
+  ]
 }

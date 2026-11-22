@@ -1,6 +1,6 @@
 import { LINKS } from "./config";
 
-export function Header({ current }: { current: "home" | "projects" }) {
+export function Header({ current }: { current: "home" | "projects" | "experience" }) {
   return (
     <header className="header">
       <a className="header__name" href="/">
@@ -12,6 +12,12 @@ export function Header({ current }: { current: "home" | "projects" }) {
           aria-current={current === "projects" ? "page" : undefined}
         >
           Projects
+        </a>
+        <a
+          href="/experience"
+          aria-current={current === "experience" ? "page" : undefined}
+        >
+          Experience
         </a>
         <a href={`mailto:${LINKS.email}`}>Contact</a>
       </nav>
