@@ -4,22 +4,22 @@ const JOBS = [
   {
     place: "Palantir",
     when: "Summer 2026, New York",
-    what: "Forward deployed engineering intern. I built apps for wildfire response and a system that keeps customers posted during power outages.",
+    what: "Forward deployed engineering intern. Construction and utilities.",
   },
   {
     place: "AWS",
     when: "Summer 2025, Austin",
-    what: "Software engineering intern, building internal APIs in Java and Kotlin.",
+    what: "Software engineering intern. RDS software deployment architecture.",
   },
   {
     place: "Perception and Learning Systems Lab, TTIC",
     when: "Spring 2025, Chicago",
-    what: "Research assistant working on a Vision Transformer for high-resolution images and video.",
+    what: "Research assistant. Vision Transformers for high-resolution images.",
   },
   {
     place: "Pear VC",
     when: "2024 to 2025, San Francisco",
-    what: "Engineering fellow. I automated how pitch decks come in and built the app investors used to sign up for Demo Day.",
+    what: "Engineering fellow. Automating investment processes.",
   },
 ];
 
